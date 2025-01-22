@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="col-11">
+    <h1>Products</h1>
+
+    <table>
+      <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (product of products; track product.id) {
+          <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }} €</td>
+            <td class="column">
+              @if (product.active) {
+                <button (click)="onAdd(product)">Ajouter</button>
+              }
+              <button (click)="onRemove(product)">Supprimer</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="col-1">
+    <h1>Cart</h1>
+
+    <ul>
+      @for (item of cart.items; track item.name) {
+        <li>{{ item.name }} - {{ item.qtt }} => {{ item.subTotal }}</li>
+      }
+    </ul>
+    <p>Total: {{ cart.total }}</p>
+  </div>
+</div>

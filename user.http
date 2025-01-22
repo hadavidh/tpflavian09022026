@@ -1,0 +1,21 @@
+### GET request to example server
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "email": "flavian.ovyn@bstorm.be",
+  "password": "Test1234="
+}
+
+### SignIN
+POST http://localhost:3000/signIn
+Content-Type: application/json
+
+{
+  "email": "flavian.ovyn@bstorm.be",
+  "password": "Test1234="
+}
+
+###
+GET http://localhost:3000/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZsYXZpYW4ub3Z5bkBic3Rvcm0uYmUiLCJpYXQiOjE3Mzc1NDM1OTAsImV4cCI6MTczNzU0NzE5MCwic3ViIjoiMSJ9.LWszEn97qLRiBlCFgIcaSww77qX_1udj8Ssm8d05-78

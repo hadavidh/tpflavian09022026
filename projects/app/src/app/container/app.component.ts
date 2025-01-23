@@ -39,6 +39,8 @@ export class AppComponent {
   onAddAction($event: Product) {
     const cart = this.cart()
 
+    console.log(cart)
+
     const product = cart.find(it => it.name === $event.name)
     if (product) {
       $event.qtt--

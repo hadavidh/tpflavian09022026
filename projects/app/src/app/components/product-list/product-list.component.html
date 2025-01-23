@@ -1,3 +1,4 @@
+{{ date |date:'MMMM/YYYY' }}
 <table>
   <thead>
   <tr>
@@ -21,7 +22,7 @@
         <td class="column">
           @for (action of actions(); track action) {
             @if (action == "add") {
-              <button>Add</button>
+              <button (click)="onAdd(product)">Add</button>
             } @else if (action == "delete") {
               <button>Delete</button>
             }

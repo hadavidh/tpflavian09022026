@@ -1,6 +1,7 @@
+{{ cart() |json }}
 <ul>
   @for (item of cart(); track item.name) {
     <li>{{ item.name }} - {{ item.qtt }} => {{ item.subTotal }}</li>
   }
 </ul>
-<p>Total: {{ cartTotal() }}</p>
+<p>Total: {{ cartTotal() |currency:'EUR':'symbol':'1.2-2' }}</p>

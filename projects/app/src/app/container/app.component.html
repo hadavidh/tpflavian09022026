@@ -1,10 +1,16 @@
+<nav>
+  <ul>
+    <li routerLink="/product"><a>Products</a></li>
+  </ul>
+</nav>
 <div class="container">
-  <div class="col-11">
-    <h1>Products</h1>
-    <product-list [columns]="['name', 'qtt']" (onAdd)="onAddAction($event)"/>
-  </div>
-  <div class="col-1">
-    <h1>Cart</h1>
-    <cart [cart]="cart()"/>
+  <div class="row">
+    <div class="col s11">
+      <router-outlet/>
+    </div>
+    <div class="col s1">
+      <h1>Cart</h1>
+      <cart [cart]="cart()"/>
+    </div>
   </div>
 </div>

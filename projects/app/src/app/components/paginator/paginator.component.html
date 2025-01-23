@@ -1,0 +1,15 @@
+<ul class="pagination">
+  <li (click)="onPreviousPage()"><a><i class="material-icons">chevron_left</i></a></li>
+  @for (page of pages(); track page) {
+    @let isCurrent = page == currentPage();
+    <li (click)="onPageSelect(page)" [ngClass]="{'active': isCurrent, 'waves-effect': !isCurrent}"><a>{{ page }}</a>
+    </li>
+  }
+  <li (click)="onNextPage()"><a href="#!"><i class="material-icons">chevron_right</i></a></li>
+</ul>
+<button (click)="pageSize.set(20)">CHANGE</button>
+<!--<select mSelect (change)="onPageSizeChange($event)">-->
+<!--  @for (size of pageSizes(); track size) {-->
+<!--    <option [value]="size" [selected]="size == pageSize()">{{ size }}</option>-->
+<!--  }-->
+<!--</select>-->

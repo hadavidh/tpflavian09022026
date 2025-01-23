@@ -1,34 +1,38 @@
-{{ date |date:'MMMM/YYYY' }}
+@let withActions = actions().length > 0;
+
+<paginator [collectionLength]="products().length" (onChange)="onChangePageAction($event)"/>
 <table>
-  <thead>
-  <tr>
-    @for (column of columns(); track column) {
-      <th>{{ column }}</th>
-    }
-    <th>Actions</th>
-    <!--    <th>Id</th>-->
-    <!--    <th>Name</th>-->
-    <!--    <th>Price</th>-->
-    <!--    <th>Qtt</th>-->
-    <!--    <th>Actions</th>-->
-  </tr>
-  </thead>
-  <tbody>
-    @for (product of products(); track product.id) {
-      <tr>
+    <thead>
+    <tr>
         @for (column of columns(); track column) {
-          <td>{{ product[column] }}</td>
+            <th>{{ column }}</th>
         }
-        <td class="column">
-          @for (action of actions(); track action) {
-            @if (action == "add") {
-              <button (click)="onAdd(product)">Add</button>
-            } @else if (action == "delete") {
-              <button>Delete</button>
-            }
-          }
-        </td>
-      </tr>
-    }
-  </tbody>
+        @if (withActions) {
+            <th>Actions</th>
+        }
+    </tr>
+    </thead>
+    <tbody>
+        @for (product of products()|slice:start():end(); track product.id) {
+            <tr>
+                @for (column of columns(); track column) {
+                    <td>{{ product[column] }}</td>
+                }
+                @if (withActions) {
+                    <td class="column">
+                        @for (action of actions(); track action) {
+                            @if (action == "add") {
+                                <button (click)="onAdd(product)">Add</button>
+                            } @else if (action == "delete") {
+                                <button>Delete</button>
+                            }
+                        }
+                    </td>
+                }
+
+            </tr>
+        }
+    </tbody>
 </table>
+
+<paginator [collectionLength]="products().length" (onChange)="onChangePageAction($event)"/>

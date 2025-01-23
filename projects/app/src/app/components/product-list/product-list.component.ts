@@ -1,11 +1,13 @@
 import {Component, input, output, signal} from '@angular/core';
 import {Product} from '../../container/app.component';
-import {DatePipe} from "@angular/common";
+import {SlicePipe} from "@angular/common";
+import {PageInfo, PaginatorComponent} from "../paginator/paginator.component";
 
 @Component({
     selector: 'product-list',
     imports: [
-        DatePipe
+        SlicePipe,
+        PaginatorComponent
     ],
     templateUrl: './product-list.component.html',
     styleUrl: './product-list.component.scss'
@@ -16,6 +18,9 @@ export class ProductListComponent {
 
     columns = input<(keyof Product)[]>([])
     actions = input<('add' | 'delete')[]>(['add', 'delete'])
+
+    start = signal<number>(0)
+    end = signal<number>(0)
 
     products = signal<any[]>([
         {
@@ -309,5 +314,24 @@ export class ProductListComponent {
 
     onRemove(product: Product) {
 
+    }
+
+    // onPrevious() {
+    //     const start = this.start()
+    //     if (start > 0) {
+    //         this.start.update(old => old - 5)
+    //     }
+    // }
+    //
+    // onNext() {
+    //     const start = this.start()
+    //     if (start < this.products().length - 5) {
+    //         this.start.update(old => old + 5)
+    //     }
+    // }
+
+    onChangePageAction($event: PageInfo) {
+        this.start.set($event.start)
+        this.end.set($event.end)
     }
 }

@@ -1,6 +1,6 @@
 import {Component, signal} from '@angular/core';
-import {ProductListComponent} from '../components/product-list/product-list.component';
 import {CartComponent} from '../components/cart/cart.component';
+import {RouterLink, RouterOutlet} from '@angular/router';
 
 
 export interface Product {
@@ -27,8 +27,9 @@ export interface Cart {
 @Component({
   selector: 'app-root',
   imports: [
-    ProductListComponent,
-    CartComponent
+    CartComponent,
+    RouterOutlet,
+    RouterLink
   ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
@@ -39,8 +40,6 @@ export class AppComponent {
   onAddAction($event: Product) {
     const cart = this.cart()
 
-    console.log(cart)
-
     const product = cart.find(it => it.name === $event.name)
     if (product) {
       $event.qtt--
@@ -48,6 +47,7 @@ export class AppComponent {
       product.subTotal = product.qtt * $event.price
       this.cart.set([...cart])
     } else {
+      $event.qtt--
       this.cart.update((old) => [...old, {name: $event.name, qtt: 1, subTotal: $event.price}])
     }
   }

@@ -1,0 +1,6 @@
+<ul>
+  @for (item of cart(); track item.name) {
+    <li>{{ item.name }} - {{ item.qtt }} => {{ item.subTotal }}</li>
+  }
+</ul>
+<p>Total: {{ cartTotal() }}</p>

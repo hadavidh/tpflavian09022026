@@ -1,0 +1,33 @@
+<table>
+  <thead>
+  <tr>
+    @for (column of columns(); track column) {
+      <th>{{ column }}</th>
+    }
+    <th>Actions</th>
+    <!--    <th>Id</th>-->
+    <!--    <th>Name</th>-->
+    <!--    <th>Price</th>-->
+    <!--    <th>Qtt</th>-->
+    <!--    <th>Actions</th>-->
+  </tr>
+  </thead>
+  <tbody>
+    @for (product of products(); track product.id) {
+      <tr>
+        @for (column of columns(); track column) {
+          <td>{{ product[column] }}</td>
+        }
+        <td class="column">
+          @for (action of actions(); track action) {
+            @if (action == "add") {
+              <button>Add</button>
+            } @else if (action == "delete") {
+              <button>Delete</button>
+            }
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

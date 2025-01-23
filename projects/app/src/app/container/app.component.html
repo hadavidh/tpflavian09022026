@@ -1,48 +1,10 @@
 <div class="container">
   <div class="col-11">
     <h1>Products</h1>
-
-    <table>
-      <thead>
-      <tr>
-        <th>Id</th>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Qtt</th>
-        <th>Actions</th>
-      </tr>
-      </thead>
-      <tbody>
-        @for (product of products(); track product.id) {
-          <tr>
-            <td>{{ product.id }}</td>
-            <td>{{ product.name }}</td>
-            <td>{{ product.price }} €</td>
-            <td>{{ product.qtt }}</td>
-            <td class="column">
-              @if (product.active) {
-                <button (click)="onAdd(product)">Ajouter</button>
-              }
-              <button (click)="onRemove(product)">Supprimer</button>
-            </td>
-          </tr>
-        }
-      </tbody>
-      <tfoot>
-      <tr>
-        <td colspan="5">Total item: {{ productLength() }}</td>
-      </tr>
-      </tfoot>
-    </table>
+    <product-list [columns]="['name', 'qtt']"/>
   </div>
   <div class="col-1">
     <h1>Cart</h1>
-
-    <ul>
-      @for (item of cart(); track item.name) {
-        <li>{{ item.name }} - {{ item.qtt }} => {{ item.subTotal }}</li>
-      }
-    </ul>
-    <p>Total: {{ cartTotal() }}</p>
+    <cart [cart]="cart()"/>
   </div>
 </div>

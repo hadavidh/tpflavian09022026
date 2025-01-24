@@ -1,6 +1,7 @@
 import {Component, computed, effect, input, output, signal} from '@angular/core';
 import {NgClass} from '@angular/common';
 import {FormsModule} from '@angular/forms';
+import {MSelectDirective} from '../../directives/m-select.directive';
 
 export interface PageInfo {
   page: number,
@@ -13,7 +14,8 @@ export interface PageInfo {
   selector: 'paginator',
   imports: [
     NgClass,
-    FormsModule
+    FormsModule,
+    MSelectDirective
   ],
   templateUrl: './paginator.component.html',
   styleUrl: './paginator.component.scss'
@@ -55,7 +57,9 @@ export class PaginatorComponent {
   }
 
   onPageSizeChange($event: any) {
-    console.log($event)
+    const {target} = $event
+
+    this.pageSize.update(() => parseInt(target.value))
   }
 
   private onPageEffect() {

@@ -1,18 +1,18 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { PaginatorComponent } from './paginator.component';
+import {MPaginatorComponent} from './m-paginator.component';
 
 describe('PaginatorComponent', () => {
-  let component: PaginatorComponent;
-  let fixture: ComponentFixture<PaginatorComponent>;
+  let component: MPaginatorComponent;
+  let fixture: ComponentFixture<MPaginatorComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PaginatorComponent]
+      imports: [MPaginatorComponent]
     })
-    .compileComponents();
+      .compileComponents();
 
-    fixture = TestBed.createComponent(PaginatorComponent);
+    fixture = TestBed.createComponent(MPaginatorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

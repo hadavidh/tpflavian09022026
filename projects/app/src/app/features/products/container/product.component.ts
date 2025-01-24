@@ -7,6 +7,7 @@ import {RouterLink, RouterOutlet} from '@angular/router';
     RouterLink,
     RouterOutlet
   ],
+  providers: [],
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'
 })

@@ -1,8 +1,6 @@
 <form [formGroup]="form" (ngSubmit)="onSubmitAction()">
   <input formControlName="name">
-  <div>{{ form.get('name')!.errors |json }}</div>
   <input formControlName="price">
-  <div>{{ form.get('price')!.errors |json }}</div>
   <fieldset formGroupName="address">
     <legend>Address</legend>
     <input formControlName="street">

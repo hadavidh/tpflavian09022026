@@ -1,6 +1,6 @@
 import {Component, signal} from '@angular/core';
 import {CartComponent} from '../components/cart/cart.component';
-import {RouterLink, RouterOutlet} from '@angular/router';
+import {IsActiveMatchOptions, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 
 
 export interface Product {
@@ -29,13 +29,15 @@ export interface Cart {
   imports: [
     CartComponent,
     RouterOutlet,
-    RouterLink
+    RouterLink,
+    RouterLinkActive
   ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
   cart = signal<CartItem[]>([])
+  routerLinkOptions: { exact: boolean } | IsActiveMatchOptions = {exact: false};
 
   onAddAction($event: Product) {
     const cart = this.cart()

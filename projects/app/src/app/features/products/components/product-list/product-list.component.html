@@ -1,38 +1,38 @@
 @let withActions = actions().length > 0;
-
-<paginator [collectionLength]="products().length" (onChange)="onChangePageAction($event)"/>
 <table>
-    <thead>
-    <tr>
-        @for (column of columns(); track column) {
-            <th>{{ column }}</th>
-        }
+  <thead>
+  <tr>
+    <th>Id</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Qtt</th>
+    @if (withActions) {
+      <th>Actions</th>
+    }
+  </tr>
+  </thead>
+  <tbody>
+    @for (product of products(); track product.id) {
+      <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price |currency }}</td>
+        <td>{{ product.qtt }}</td>
         @if (withActions) {
-            <th>Actions</th>
+          <td class="with-gap">
+            @for (action of actions(); track action) {
+              @if (action == "add") {
+                <button class="btn green" (click)="onAdd(product)">Add</button>
+              } @else if (action == "delete") {
+                <button class="btn orange">Delete</button>
+              }
+            }
+          </td>
         }
-    </tr>
-    </thead>
-    <tbody>
-        @for (product of products()|slice:start():end(); track product.id) {
-            <tr>
-                @for (column of columns(); track column) {
-                    <td>{{ product[column] }}</td>
-                }
-                @if (withActions) {
-                    <td class="column">
-                        @for (action of actions(); track action) {
-                            @if (action == "add") {
-                                <button (click)="onAdd(product)">Add</button>
-                            } @else if (action == "delete") {
-                                <button>Delete</button>
-                            }
-                        }
-                    </td>
-                }
 
-            </tr>
-        }
-    </tbody>
+      </tr>
+    }
+  </tbody>
 </table>
 
-<paginator [collectionLength]="products().length" (onChange)="onChangePageAction($event)"/>
+<m-paginator [collectionLength]="total()" (onChange)="onChangePageAction($event)"/>

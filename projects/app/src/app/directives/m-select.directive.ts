@@ -7,7 +7,7 @@ import {M} from '@materializecss/materialize'
 export class MSelectDirective {
   private $el = inject(ElementRef<HTMLSelectElement>)
 
-  ngOnInit() {
+  ngAfterViewInit() {
     M.FormSelect.init(this.$el.nativeElement)
   }
 }

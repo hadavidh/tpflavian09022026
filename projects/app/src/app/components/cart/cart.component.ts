@@ -1,17 +1,15 @@
 import {Component, computed, input} from '@angular/core';
 import {CartItem} from '../../container/app.component';
 import {CurrencyPipe, JsonPipe} from "@angular/common";
-import {PaginatorComponent} from "../paginator/paginator.component";
 
 @Component({
     selector: 'cart',
     imports: [
         CurrencyPipe,
         JsonPipe,
-        PaginatorComponent
     ],
     templateUrl: './cart.component.html',
-    styleUrl: './cart.component.scss'
+    styleUrl: './cart.component.scss',
 })
 export class CartComponent {
     cart = input.required<CartItem[]>()

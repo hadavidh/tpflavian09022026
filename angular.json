@@ -39,7 +39,10 @@
               "projects/app/src/styles.scss"
             ],
             "scripts": [
-              "node_modules/@materializecss/materialize/dist/js/materialize.min.js"
+              {
+                "bundleName": "materialize",
+                "input": "node_modules/@materializecss/materialize/dist/js/materialize.min.js"
+              }
             ]
           },
           "configurations": {

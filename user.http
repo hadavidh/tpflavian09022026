@@ -19,3 +19,8 @@ Content-Type: application/json
 ###
 GET http://localhost:3000/users
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZsYXZpYW4ub3Z5bkBic3Rvcm0uYmUiLCJpYXQiOjE3Mzc1NDM1OTAsImV4cCI6MTczNzU0NzE5MCwic3ViIjoiMSJ9.LWszEn97qLRiBlCFgIcaSww77qX_1udj8Ssm8d05-78
+
+
+###
+GET http://localhost:3000/products?
+  _page=2

@@ -32,10 +32,6 @@
               }
             ],
             "styles": [
-              {
-                "bundleName": "materialize",
-                "input": "node_modules/@materializecss/materialize/dist/css/materialize.min.css"
-              },
               "projects/app/src/styles.scss"
             ],
             "scripts": [

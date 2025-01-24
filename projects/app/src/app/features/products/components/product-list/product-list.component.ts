@@ -1,19 +1,18 @@
 import {Component, inject, input, output, signal} from '@angular/core';
-import {CurrencyPipe} from "@angular/common";
-import {MPaginatorComponent, PageInfo} from '../../../../shared/materialize/paginator/m-paginator.component';
+import {PageInfo} from '../../../../shared/materialize/paginator/m-paginator.component';
 import {Product} from '../../../../container/app.component';
 import {ProductService} from '../../services/product.service';
+import {TableModule} from 'primeng/table';
 
 @Component({
   selector: 'product-list',
   imports: [
-    MPaginatorComponent,
+    TableModule,
   ],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
 })
 export class ProductListComponent {
-  private $currency = inject(CurrencyPipe)
   $product = inject(ProductService)
 
   products = signal<Product[]>([]);

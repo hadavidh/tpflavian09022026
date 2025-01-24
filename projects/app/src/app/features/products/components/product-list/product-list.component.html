@@ -1,38 +1,54 @@
-@let withActions = actions().length > 0;
-<table>
-  <thead>
-  <tr>
-    <th>Id</th>
-    <th>Name</th>
-    <th>Price</th>
-    <th>Qtt</th>
-    @if (withActions) {
-      <th>Actions</th>
-    }
-  </tr>
-  </thead>
-  <tbody>
-    @for (product of products(); track product.id) {
-      <tr>
-        <td>{{ product.id }}</td>
-        <td>{{ product.name }}</td>
-        <td>{{ product.price |currency }}</td>
-        <td>{{ product.qtt }}</td>
-        @if (withActions) {
-          <td class="with-gap">
-            @for (action of actions(); track action) {
-              @if (action == "add") {
-                <button class="btn green" (click)="onAdd(product)">Add</button>
-              } @else if (action == "delete") {
-                <button class="btn orange">Delete</button>
-              }
-            }
-          </td>
-        }
+<!--@let withActions = actions().length > 0;-->
+<!--<table>-->
+<!--  <thead>-->
+<!--  <tr>-->
+<!--    <th>Id</th>-->
+<!--    <th>Name</th>-->
+<!--    <th>Price</th>-->
+<!--    <th>Qtt</th>-->
+<!--    @if (withActions) {-->
+<!--      <th>Actions</th>-->
+<!--    }-->
+<!--  </tr>-->
+<!--  </thead>-->
+<!--  <tbody>-->
+<!--    @for (product of products(); track product.id) {-->
+<!--      <tr>-->
+<!--        <td>{{ product.id }}</td>-->
+<!--        <td>{{ product.name }}</td>-->
+<!--        <td>{{ product.price }}</td>-->
+<!--        <td>{{ product.qtt }}</td>-->
+<!--        @if (withActions) {-->
+<!--          <td class="with-gap">-->
+<!--            @for (action of actions(); track action) {-->
+<!--              @if (action == "add") {-->
+<!--                <button class="btn green" (click)="onAdd(product)">Add</button>-->
+<!--              } @else if (action == "delete") {-->
+<!--                <button class="btn orange">Delete</button>-->
+<!--              }-->
+<!--            }-->
+<!--          </td>-->
+<!--        }-->
 
-      </tr>
-    }
-  </tbody>
-</table>
+<!--      </tr>-->
+<!--    }-->
+<!--  </tbody>-->
+<!--</table>-->
+<p-table [value]="products()">
+  <ng-template #header>
+    <tr>
+      <th>Id</th>
+      <th pSortableColumn="name">Name
+        <p-sortIcon field="name"/>
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-item>
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.name }}</td>
+    </tr>
+  </ng-template>
+</p-table>
 
-<m-paginator [collectionLength]="total()" (onChange)="onChangePageAction($event)"/>
+<!--<m-paginator [collectionLength]="total()" (onChange)="onChangePageAction($event)"/>-->
